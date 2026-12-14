@@ -1,0 +1,9 @@
+services:
+  swiss-army-knife:
+    image: ${REGISTRY:-ghcr.io}/${REPO_OWNER:-vshn}/${REPO_NAME:-swiss-army-knife-image}:${VERSION:-local}
+    build:
+      context: .
+      dockerfile: Containerfile
+    volumes:
+      - ./test:/test:ro
+    command: ["/bin/bash", "/test/smoke-test.sh"]
