@@ -19,7 +19,7 @@ docker run -it --rm ghcr.io/vshn/swiss-army-knife-image:latest
 ## Tools
 
 - **DNS**: `dig` `host` `nslookup` `nsupdate` `delv` `mdig`
-- **Network/IP**: `ip` `ss` `ifconfig` `netstat` `route` `arp` `ping` `ping6` `mtr` `traceroute` `traceroute6` `telnet` `nc` `ncat` `httping` `lft` `tcptraceroute` `conntrack` `iptables` `nft` `bridge` `tc` `bpftool` `xdp-loader` `xdpdump`
+- **Network/IP**: `ip` `ss` `ifconfig` `netstat` `route` `arp` `ping` `ping6` `mtr` `traceroute` `traceroute6` `telnet` `nc` `ncat` `httping` `lft` `tcptraceroute` `conntrack` `iptables` `nft` `bridge` `tc` `bpftool` `xdp-loader` `xdpdump` `hubble`
 - **Packet capture**: `tcpdump` `tshark` `termshark` `dumpcap` `editcap` `capinfos` `mergecap` `text2pcap` `rawshark`
 - **dsniff suite**: `arpspoof` `dnsspoof` `macof` `urlsnarf` `tcpkill` `tcpnice` `sshmitm` `webmitm`
 - **HTTP/TLS**: `curl` `wget` `wcurl` `openssl` `sqv` `gpg`
@@ -37,8 +37,8 @@ its version/help invocation does not exit 0.
 
 - Debian-native tools are **not pinned**: they float with trixie security
   updates, like every Debian package.
-- `crictl` is pinned via `ARG CRICTL_VERSION` in the
-  [`Containerfile`](Containerfile), with a Renovate annotation.
+- `crictl` and `hubble` are pinned via `ARG`s in the
+  [`Containerfile`](Containerfile), with Renovate annotations.
 - The DB/messaging clients `mongosh` and `rabbitmqadmin` are pinned via
   `ARG`s in the [`Containerfile`](Containerfile), with Renovate annotations;
   the MongoDB database tools ship no GitHub releases and are bumped manually
