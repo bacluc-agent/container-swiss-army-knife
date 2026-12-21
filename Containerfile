@@ -79,6 +79,14 @@ RUN curl -fsSL \
   -o /usr/local/bin/rabbitmqadmin \
   && chmod 0755 /usr/local/bin/rabbitmqadmin
 
+# renovate: datasource=github-releases depName=cilium/hubble
+ARG HUBBLE_VERSION=1.20.5
+RUN curl -fsSL \
+  "https://github.com/cilium/hubble/releases/download/v${HUBBLE_VERSION}/hubble-linux-amd64.tar.gz" \
+  -o /tmp/hubble.tar.gz \
+  && tar -xzf /tmp/hubble.tar.gz -C /usr/local/bin hubble \
+  && rm /tmp/hubble.tar.gz
+
 COPY --from=pg /usr/lib/postgresql/18/bin/psql /usr/lib/postgresql/18/bin/pg_dump /usr/lib/postgresql/18/bin/pg_restore /usr/lib/postgresql/18/bin/pgbench /usr/lib/postgresql/18/bin/pg_isready /usr/local/bin/
 COPY --from=pg /usr/lib/x86_64-linux-gnu/libpq.so.5 /usr/lib/x86_64-linux-gnu/libpq.so.5
 RUN ldconfig
