@@ -88,3 +88,4 @@ mongorestore --version
 redis-cli --version
 rabbitmqadmin --version
 kcat -V
+sqlite3 --version
